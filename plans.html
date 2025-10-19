@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="sas.jpeg">
+    <title>Funeral Plans - Sasalethu Funeral Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .slide-up {
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .elegant-card {
+            transition: all 0.4s ease;
+        }
+        
+        .elegant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .divider-line {
+            position: relative;
+        }
+        
+        .divider-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #000, transparent);
+        }
+        
+        .plan-card {
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        .plan-card.featured {
+            transform: scale(1.05);
+            border: 2px solid #000;
+        }
+        
+        .plan-card.featured:hover {
+            transform: scale(1.05) translateY(-12px);
+        }
+        
+        .benefit-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .benefit-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .calculator-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .payment-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        
+        .payment-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #000;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .payment-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #000;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .comparison-table {
+            overflow-x: auto;
+        }
+        
+        .comparison-table table {
+            min-width: 800px;
+        }
+        
+        .feature-highlight {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-answer.open {
+            max-height: 200px;
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-toggle.open {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="bg-white font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">S</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-black tracking-tight">Sasalethu</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Funeral Services</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Services</a>
+                    <a href="plans.html" class="text-black font-semibold border-b-2 border-black pb-1">Plans</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Contact</a>
+                    <div class="w-px h-6 bg-gray-300"></div>
+                    <a href="quote.html" class="bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl">Get Quote</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white z-50 lg:hidden">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-12">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-black">Sasalethu</h2>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    <button id="close-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="flex-1 flex flex-col justify-center space-y-8">
+                    <a href="index.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Home</a>
+                    <a href="about.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">About</a>
+                    <a href="services.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Services</a>
+                    <a href="plans.html" class="text-3xl font-bold text-black mobile-nav-link">Plans</a>
+                    <a href="contact.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Contact</a>
+                </nav>
+                
+                <div class="mt-auto">
+                    <a href="quote.html" class="block bg-black text-white px-8 py-4 rounded-full text-xl font-medium hover:bg-gray-800 transition-colors text-center mobile-nav-link">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="slide-up text-center">
+                <!-- Breadcrumb -->
+                <div class="mb-8">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200">
+                        <a href="index.html" class="text-sm text-gray-600 hover:text-black transition-colors">Home</a>
+                        <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        <span class="text-sm text-black font-medium">Funeral Plans</span>
+                    </div>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="text-5xl lg:text-7xl font-light text-gradient mb-6 leading-tight">
+                    Funeral Plans
+                </h1>
+                
+                <div class="divider-line w-24 h-4 mx-auto mb-8"></div>
+                
+                <p class="text-xl lg:text-2xl text-gray-600 font-light leading-relaxed max-w-4xl mx-auto mb-12">
+                    Secure your family's future with our comprehensive funeral plans. Affordable monthly payments, guaranteed coverage, and peace of mind.
+                </p>
+                
+                <!-- Key Benefits -->
+                <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-2xl text-black"></i>
+                        </div>
+                        <h3 class="font-bold text-black mb-2">Guaranteed Coverage</h3>
+                        <p class="text-gray-600">No medical exams or waiting periods</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calendar-check text-2xl text-black"></i>
+                        </div>
+                        <h3 class="font-bold text-black mb-2">Flexible Payments</h3>
+                        <p class="text-gray-600">Monthly plans starting from R89</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl text-black"></i>
+                        </div>
+                        <h3 class="font-bold text-black mb-2">Family Coverage</h3>
+                        <p class="text-gray-600">Protect your entire family with one plan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Options -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Choose Your Plan</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Comprehensive Coverage Options
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 font-light max-w-3xl mx-auto leading-relaxed">
+                    Select the plan that best fits your family's needs and budget. All plans include immediate coverage and flexible payment options.
+                </p>
+            </div>
+            
+            <!-- Plan Cards -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Essential Plan -->
+                <div class="plan-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-leaf text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-4">Essential Plan</h3>
+                        <div class="text-4xl font-bold text-black mb-2">R89</div>
+                        <p class="text-gray-600 mb-4">per month</p>
+                        <div class="bg-gray-100 px-4 py-2 rounded-full text-sm font-medium text-gray-700">
+                            Coverage: R15,000
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <h4 class="font-bold text-black mb-4">What's Included:</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Basic casket</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Embalming & preparation</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Hearse transportation</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Funeral coordination</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Documentation assistance</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> 24/7 support</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-8">
+                        <h4 class="font-bold text-black">Family Coverage:</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <div>• Main member: R15,000</div>
+                            <div>• Spouse: R10,000</div>
+                            <div>• Children (0-21): R5,000</div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-gray-100 text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition-all duration-300">
+                        Choose Essential
+                    </button>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="plan-card featured bg-gradient-to-br from-white to-gray-50 p-8 rounded-2xl border-2 border-black shadow-xl">
+                    <div class="text-center mb-8">
+                        <div class="inline-block bg-black text-white px-3 py-1 rounded-full text-sm font-medium mb-4">
+                            Most Popular
+                        </div>
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-crown text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-4">Premium Plan</h3>
+                        <div class="text-4xl font-bold text-black mb-2">R159</div>
+                        <p class="text-gray-600 mb-4">per month</p>
+                        <div class="bg-black text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Coverage: R35,000
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <h4 class="font-bold text-black mb-4">What's Included:</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Premium casket selection</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Professional embalming</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Hearse & family vehicles</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Venue coordination</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Catering for 50 people</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Floral arrangements</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Photography service</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Memorial booklets</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-8">
+                        <h4 class="font-bold text-black">Family Coverage:</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <div>• Main member: R35,000</div>
+                            <div>• Spouse: R25,000</div>
+                            <div>• Children (0-21): R15,000</div>
+                            <div>• Parents: R20,000</div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300">
+                        Choose Premium
+                    </button>
+                </div>
+                
+                <!-- Platinum Plan -->
+                <div class="plan-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-gem text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-black mb-4">Platinum Plan</h3>
+                        <div class="text-4xl font-bold text-black mb-2">R249</div>
+                        <p class="text-gray-600 mb-4">per month</p>
+                        <div class="bg-gradient-to-r from-gray-700 to-black text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Coverage: R60,000
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <h4 class="font-bold text-black mb-4">What's Included:</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Luxury casket collection</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Premium embalming & cosmetics</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Luxury vehicle fleet</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Premium venue setup</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Catering for 100 people</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Designer floral displays</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Professional videography</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> Memorial website</div>
+                            <div class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i> 1-year aftercare support</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-8">
+                        <h4 class="font-bold text-black">Family Coverage:</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <div>• Main member: R60,000</div>
+                            <div>• Spouse: R45,000</div>
+                            <div>• Children (0-21): R25,000</div>
+                            <div>• Parents: R35,000</div>
+                            <div>• Extended family: R15,000</div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-gray-100 text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition-all duration-300">
+                        Choose Platinum
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Payment Calculator -->
+            <div class="calculator-card p-8 rounded-2xl max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-black mb-4">Payment Calculator</h3>
+                    <p class="text-gray-600">Adjust the coverage amount to see your monthly payment</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Coverage Amount</label>
+                        <input type="range" id="coverage-slider" class="payment-slider w-full" min="15000" max="100000" step="5000" value="35000">
+                        <div class="flex justify-between text-sm text-gray-500 mt-2">
+                            <span>R15,000</span>
+                            <span>R100,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center bg-white p-6 rounded-xl border border-gray-200">
+                        <div class="text-3xl font-bold text-black mb-2" id="coverage-amount">R35,000</div>
+                        <div class="text-gray-600 mb-4">Coverage Amount</div>
+                        <div class="text-2xl font-bold text-green-600" id="monthly-payment">R159</div>
+                        <div class="text-gray-600">per month</div>
+                    </div>
+                    
+                    <button class="w-full bg-black text-white px-6 py-4 rounded-full font-medium hover:bg-gray-800 transition-all duration-300"
+                    onclick="window.location.href='contact.html'">
+                        Get This Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Benefits -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Why Choose Our Plans</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Plan Benefits
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <!-- Benefits Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="benefit-item elegant-card bg-white p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Immediate Coverage</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Your coverage begins immediately upon approval. No waiting periods or medical examinations required.
+                    </p>
+                </div>
+                
+                <div class="benefit-item elegant-card bg-white p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-lock text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Guaranteed Premiums</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Your monthly premium is locked in and will never increase, providing predictable budgeting for life.
+                    </p>
+                </div>
+                
+                <div class="benefit-item elegant-card bg-white p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-family text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Family Protection</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Comprehensive coverage for your entire family, including spouse, children, and extended family members.
+                    </p>
+                </div>
+                
+                <div class="benefit-item elegant-card bg-white p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-credit-card text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Flexible Payments</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Multiple payment options including monthly, quarterly, or annual payments to suit your budget.
+                    </p>
+                </div>
+                
+                <div class="benefit-item elegant-card bg-white p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-phone-alt text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">24/7 Support</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Round-the-clock customer support and emergency assistance whenever you need it most.
+                    </p>
+                </div>
+                
+                <div class="benefit-item elegant-card bg-white p-8 rounded-2xl border border-gray-200">
+                    <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-award text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Quality Guarantee</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        We guarantee the highest quality of service and products, backed by our reputation and experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Simple Process</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    How It Works
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 font-light max-w-3xl mx-auto leading-relaxed">
+                    Getting started with your funeral plan is simple and straightforward. Follow these easy steps.
+                </p>
+            </div>
+            
+            <!-- Steps -->
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="step-number mx-auto mb-6">1</div>
+                    <h3 class="text-xl font-bold text-black mb-4">Choose Your Plan</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Select the plan that best fits your family's needs and budget from our three comprehensive options.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="step-number mx-auto mb-6">2</div>
+                    <h3 class="text-xl font-bold text-black mb-4">Complete Application</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Fill out our simple application form with basic information about you and your family members.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="step-number mx-auto mb-6">3</div>
+                    <h3 class="text-xl font-bold text-black mb-4">Instant Approval</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Receive immediate approval and confirmation of your coverage. No medical exams required.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="step-number mx-auto mb-6">4</div>
+                    <h3 class="text-xl font-bold text-black mb-4">Coverage Begins</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Your coverage starts immediately, and you'll receive your policy documents and member card.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- CTA -->
+            <div class="text-center mt-16">
+                <a href="quote.html" class="bg-black text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Start Your Application
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Compare Plans</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Plan Comparison
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="comparison-table bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-lg">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="text-left p-6 font-bold text-black">Features</th>
+                            <th class="text-center p-6 font-bold text-black">Essential</th>
+                            <th class="text-center p-6 font-bold text-black bg-black text-white">Premium</th>
+                            <th class="text-center p-6 font-bold text-black">Platinum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Monthly Premium</td>
+                            <td class="p-6 text-center text-gray-600">R89</td>
+                            <td class="p-6 text-center bg-gray-50 font-bold text-black">R159</td>
+                            <td class="p-6 text-center text-gray-600">R249</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Main Member Coverage</td>
+                            <td class="p-6 text-center text-gray-600">R15,000</td>
+                            <td class="p-6 text-center bg-gray-50 font-bold text-black">R35,000</td>
+                            <td class="p-6 text-center text-gray-600">R60,000</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Spouse Coverage</td>
+                            <td class="p-6 text-center text-gray-600">R10,000</td>
+                            <td class="p-6 text-center bg-gray-50 font-bold text-black">R25,000</td>
+                            <td class="p-6 text-center text-gray-600">R45,000</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Children Coverage</td>
+                            <td class="p-6 text-center text-gray-600">R5,000</td>
+                            <td class="p-6 text-center bg-gray-50 font-bold text-black">R15,000</td>
+                            <td class="p-6 text-center text-gray-600">R25,000</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Casket Quality</td>
+                            <td class="p-6 text-center text-gray-600">Basic</td>
+                            <td class="p-6 text-center bg-gray-50 font-bold text-black">Premium</td>
+                            <td class="p-6 text-center text-gray-600">Luxury</td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Catering Included</td>
+                            <td class="p-6 text-center text-gray-600">-</td>
+                            <td class="p-6 text-center bg-gray-50"><i class="fas fa-check text-green-600"></i></td>
+                            <td class="p-6 text-center"><i class="fas fa-check text-green-600"></i></td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Photography/Video</td>
+                            <td class="p-6 text-center text-gray-600">-</td>
+                            <td class="p-6 text-center bg-gray-50"><i class="fas fa-check text-green-600"></i></td>
+                            <td class="p-6 text-center"><i class="fas fa-check text-green-600"></i></td>
+                        </tr>
+                        <tr class="border-t border-gray-200">
+                            <td class="p-6 font-medium text-black">Aftercare Support</td>
+                            <td class="p-6 text-center text-gray-600">Basic</td>
+                            <td class="p-6 text-center bg-gray-50 font-bold text-black">Extended</td>
+                            <td class="p-6 text-center text-gray-600">1 Year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Common Questions</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Frequently Asked Questions
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <!-- FAQ Items -->
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-lg border border-gray-200">
+                    <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                        <span class="font-bold text-black">How quickly does coverage begin?</span>
+                        <i class="fas fa-plus faq-toggle text-gray-400"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Your coverage begins immediately upon approval of your application. There are no waiting periods or medical examinations required. Once you complete your application and make your first payment, you and your family are fully covered.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg border border-gray-200">
+                    <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                        <span class="font-bold text-black">Can I change my plan later?</span>
+                        <i class="fas fa-plus faq-toggle text-gray-400"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes, you can upgrade your plan at any time to increase your coverage. Downgrades are also possible but may be subject to certain conditions. Contact our customer service team to discuss your options and any applicable terms.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg border border-gray-200">
+                    <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                        <span class="font-bold text-black">What happens if I miss a payment?</span>
+                        <i class="fas fa-plus faq-toggle text-gray-400"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            We offer a 30-day grace period for missed payments. During this time, your coverage remains active. If payment is not received within the grace period, your policy may lapse. We'll contact you before this happens to help resolve any payment issues.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg border border-gray-200">
+                    <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                        <span class="font-bold text-black">Are there any age restrictions?</span>
+                        <i class="fas fa-plus faq-toggle text-gray-400"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Our plans are available to individuals aged 18-75 for main members. Spouses can be covered up to age 75, children from birth to age 21, and parents up to age 85. Extended family members may have different age limits depending on the plan.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg border border-gray-200">
+                    <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                        <span class="font-bold text-black">Can I add family members later?</span>
+                        <i class="fas fa-plus faq-toggle text-gray-400"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes, you can add eligible family members to your plan at any time. New additions will be subject to the same terms and conditions as your original policy. Additional premiums will apply based on the coverage amounts for new members.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg border border-gray-200">
+                    <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                        <span class="font-bold text-black">What if I need to make a claim?</span>
+                        <i class="fas fa-plus faq-toggle text-gray-400"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 leading-relaxed">
+                            Contact our 24/7 claims hotline immediately. Our compassionate team will guide you through the process and handle all arrangements. We aim to process claims within 24 hours and will coordinate directly with our funeral directors to ensure seamless service.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 bg-gradient-to-br from-black to-gray-800 text-white">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center">
+            <div class="slide-up">
+                <div class="mb-6">
+                    <span class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Ready to Get Started?</span>
+                </div>
+                
+                <h2 class="text-4xl lg:text-5xl font-light mb-8 leading-tight">
+                    Secure Your Family's Future Today
+                </h2>
+                
+                <div class="w-20 h-px bg-white/30 mx-auto mb-12"></div>
+                
+                <p class="text-xl font-light leading-relaxed mb-16 max-w-3xl mx-auto">
+                    Don't wait until it's too late. Protect your family with comprehensive funeral coverage that provides peace of mind and financial security.
+                </p>
+                
+                <!-- Contact Options -->
+                <div class="grid md:grid-cols-2 gap-12 max-w-3xl mx-auto mb-16">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-phone text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Call for Instant Quote</h3>
+                        <p class="text-gray-300 mb-4">Speak with our consultants now</p>
+                        <a href="tel:0796412723" class="text-2xl font-bold hover:text-gray-300 transition-colors">0796412723</a>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-envelope text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Email Application</h3>
+                        <p class="text-gray-300 mb-4">Send us your details for a quote</p>
+                        <a href="mailto:hlatshwayonkanyiso8@gmail.com" class="text-lg font-medium hover:text-gray-300 transition-colors break-all">hlatshwayonkanyiso8@gmail.com</a>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="quote.html" class="bg-white text-black px-8 py-4 rounded-full font-medium hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Apply Online Now
+                    </a>
+                    <a href="tel:0796412723" class="border-2 border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white hover:text-black transition-all duration-300">
+                        Call for Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-black">Sasalethu</h3>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6 max-w-md">
+                        Honoring every life with dignity and providing unwavering support to families during their most difficult times.
+                    </p>
+                    
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>Registration: B2009183826</p>
+                        <p>Enterprise: 9281747171</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-600 hover:text-black transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-gray-600 hover:text-black transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-600 hover:text-black transition-colors">Services</a></li>
+                        <li><a href="plans.html" class="text-black font-medium">Funeral Plans</a></li>
+                        <li><a href="contact.html" class="text-gray-600 hover:text-black transition-colors">Contact</a></li>
+                        <li><a href="quote.html" class="text-gray-600 hover:text-black transition-colors">Quotes</a></li>
+                        <li><a href="terms.html" class="text-gray-600 hover:text-black transition-colors">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Contact</h4>
+                    <div class="space-y-3 text-gray-600">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-black mt-1 w-4"></i>
+                            <span>0796412723</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-black mt-1 w-4"></i>
+                            <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-black mt-1 w-4"></i>
+                            <span>646 Section E, Nondweni, Nqutu 3135</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider-line w-full h-4 mb-8"></div>
+            
+            <div class="text-center">
+                <p class="text-gray-500">&copy; 2025 Sasalethu Funeral Services. All rights reserved.||Powered By Coderise Collectives</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu when clicking on nav links
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-white');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white');
+                navbar.classList.add('bg-white/95');
+            }
+        });
+
+        // Payment calculator
+        const coverageSlider = document.getElementById('coverage-slider');
+        const coverageAmount = document.getElementById('coverage-amount');
+        const monthlyPayment = document.getElementById('monthly-payment');
+
+        function updateCalculator() {
+            const coverage = parseInt(coverageSlider.value);
+            const payment = Math.round(coverage * 0.0045); // Approximate calculation
+            
+            coverageAmount.textContent = `R${coverage.toLocaleString()}`;
+            monthlyPayment.textContent = `R${payment}`;
+        }
+
+        coverageSlider.addEventListener('input', updateCalculator);
+
+        // Benefit items animation on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe benefit items
+        document.querySelectorAll('.benefit-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Plan selection functionality
+        document.querySelectorAll('.plan-card button').forEach(button => {
+            button.addEventListener('click', function() {
+                const planName = this.closest('.plan-card').querySelector('h3').textContent;
+                const planPrice = this.closest('.plan-card').querySelector('.text-4xl').textContent;
+                
+                // Create a simple notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-24 right-6 bg-black text-white px-6 py-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+                notification.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                        <div>
+                            <div class="font-medium">${planName} Selected</div>
+                            <div class="text-sm text-gray-300">${planPrice}/month - Application starting...</div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.classList.remove('translate-x-full');
+                }, 100);
+                
+                // Remove after 5 seconds
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 5000);
+            });
+        });
+
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.closest('.faq-item');
+                const answer = faqItem.querySelector('.faq-answer');
+                const toggle = this.querySelector('.faq-toggle');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.querySelector('.faq-answer').classList.remove('open');
+                        item.querySelector('.faq-toggle').classList.remove('open');
+                    }
+                });
+                
+                // Toggle current FAQ item
+                answer.classList.toggle('open');
+                toggle.classList.toggle('open');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990f4021f7bb4ed4',t:'MTc2MDg2NjE2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

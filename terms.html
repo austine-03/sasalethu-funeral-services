@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="sas.jpeg">
+    <title>Terms & Conditions - Sasalethu Funeral Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .slide-up {
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .divider-line {
+            position: relative;
+        }
+        
+        .divider-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #000, transparent);
+        }
+        
+        .terms-section {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .terms-section:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .section-icon {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: #64748b;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .toc-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .toc-item:hover {
+            border-color: #000;
+            background: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid #ef4444;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .terms-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .terms-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .terms-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0.5rem;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .numbered-list {
+            counter-reset: item;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .numbered-list li {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            counter-increment: item;
+        }
+        
+        .numbered-list li::before {
+            content: counter(item) ".";
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #000;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .last-updated {
+            background: #f1f5f9;
+            border-left: 4px solid #000;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #000;
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .section-anchor {
+            scroll-margin-top: 120px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">S</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-black tracking-tight">Sasalethu</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Funeral Services</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Services</a>
+                    <a href="plans.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Plans</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Contact</a>
+                    <a href="quote.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Get Quote</a>
+                    <div class="w-px h-6 bg-gray-300"></div>
+                    <span class="text-black font-semibold border-b-2 border-black pb-1">Terms</span>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white z-50 lg:hidden">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-12">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-black">Sasalethu</h2>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    <button id="close-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="flex-1 flex flex-col justify-center space-y-8">
+                    <a href="index.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Home</a>
+                    <a href="about.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">About</a>
+                    <a href="services.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Services</a>
+                    <a href="plans.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Plans</a>
+                    <a href="contact.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Contact</a>
+                    <a href="quote.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Get Quote</a>
+                    <span class="text-3xl font-bold text-black mobile-nav-link">Terms</span>
+                </nav>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="slide-up text-center">
+                <!-- Breadcrumb -->
+                <div class="mb-8">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200">
+                        <a href="index.html" class="text-sm text-gray-600 hover:text-black transition-colors">Home</a>
+                        <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        <span class="text-sm text-black font-medium">Terms & Conditions</span>
+                    </div>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="text-5xl lg:text-7xl font-light text-gradient mb-6 leading-tight">
+                    Terms & Conditions
+                </h1>
+                
+                <div class="divider-line w-24 h-4 mx-auto mb-8"></div>
+                
+                <p class="text-xl lg:text-2xl text-gray-600 font-light leading-relaxed max-w-4xl mx-auto mb-12">
+                    Please read these terms and conditions carefully before using our funeral services. These terms govern your relationship with Sasalethu Funeral Services.
+                </p>
+                
+                <!-- Last Updated -->
+                <div class="last-updated max-w-2xl mx-auto">
+                    <div class="flex items-center justify-center space-x-3">
+                        <i class="fas fa-calendar-alt text-black"></i>
+                        <span class="font-medium text-black">Last Updated: December 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section class="py-12 bg-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-black mb-8 text-center">Quick Navigation</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="#acceptance" class="toc-item">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-handshake text-blue-600"></i>
+                        <span class="font-medium">Acceptance of Terms</span>
+                    </div>
+                </a>
+                <a href="#services" class="toc-item">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-heart text-red-600"></i>
+                        <span class="font-medium">Service Descriptions</span>
+                    </div>
+                </a>
+                <a href="#payment" class="toc-item">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-credit-card text-green-600"></i>
+                        <span class="font-medium">Payment Terms</span>
+                    </div>
+                </a>
+                <a href="#cancellation" class="toc-item">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-times-circle text-orange-600"></i>
+                        <span class="font-medium">Cancellation Policy</span>
+                    </div>
+                </a>
+                <a href="#liability" class="toc-item">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-shield-alt text-purple-600"></i>
+                        <span class="font-medium">Liability & Insurance</span>
+                    </div>
+                </a>
+                <a href="#privacy" class="toc-item">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-lock text-gray-600"></i>
+                        <span class="font-medium">Privacy Policy</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Content -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            
+            <!-- 1. Acceptance of Terms -->
+            <div id="acceptance" class="terms-section section-anchor">
+                <div class="section-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-black mb-6">1. Acceptance of Terms</h2>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    By engaging Sasalethu Funeral Services for any funeral or memorial service, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions. These terms constitute a legally binding agreement between you and Sasalethu Funeral Services.
+                </p>
+                
+                <div class="highlight-box">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-exclamation-triangle text-amber-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-black mb-2">Important Notice</h4>
+                            <p class="text-gray-700">
+                                If you do not agree with any part of these terms, please do not use our services. Continued use of our services constitutes acceptance of any updates to these terms.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <ul class="terms-list text-gray-700">
+                    <li>These terms apply to all services provided by Sasalethu Funeral Services</li>
+                    <li>Terms may be updated periodically with notice to existing clients</li>
+                    <li>Specific service agreements may include additional terms</li>
+                    <li>All verbal agreements must be confirmed in writing</li>
+                </ul>
+            </div>
+
+            <!-- 2. Service Descriptions -->
+            <div id="services" class="terms-section section-anchor">
+                <div class="section-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-black mb-6">2. Service Descriptions</h2>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Sasalethu Funeral Services provides comprehensive funeral and memorial services throughout South Africa. Our services are designed to honor the deceased with dignity while supporting families during difficult times.
+                </p>
+                
+                <h3 class="text-xl font-bold text-black mb-4">2.1 Core Services Include:</h3>
+                <ol class="numbered-list text-gray-700 mb-6">
+                    <li><strong>Traditional Funeral Services:</strong> Complete funeral arrangements including viewing, ceremony, and burial services with professional staff support.</li>
+                    <li><strong>Memorial Services:</strong> Celebration of life ceremonies without burial, designed to honor and remember the deceased.</li>
+                    <li><strong>Cremation Services:</strong> Complete cremation arrangements with optional ceremony and memorial services.</li>
+                    <li><strong>Direct Burial:</strong> Simple burial services without ceremony, providing dignified interment at reduced cost.</li>
+                </ol>
+                
+                <h3 class="text-xl font-bold text-black mb-4">2.2 Additional Services:</h3>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li>Transportation of deceased and family members</li>
+                    <li>Embalming and preparation services</li>
+                    <li>Coffin and casket selection</li>
+                    <li>Floral arrangements and decorations</li>
+                    <li>Catering and reception services</li>
+                    <li>Photography and videography</li>
+                    <li>Memorial cards and programs</li>
+                    <li>Grief counseling referrals</li>
+                </ul>
+                
+                <div class="info-box">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-info-circle text-blue-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-black mb-2">Service Customization</h4>
+                            <p class="text-gray-700">
+                                All services can be customized to meet cultural, religious, and personal preferences. We work closely with families to ensure services reflect the wishes of the deceased and their loved ones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Payment Terms -->
+            <div id="payment" class="terms-section section-anchor">
+                <div class="section-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-black mb-6">3. Payment Terms</h2>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    We understand that funeral expenses can be a financial burden during an already difficult time. We offer flexible payment options to help families manage costs while ensuring dignified services.
+                </p>
+                
+                <h3 class="text-xl font-bold text-black mb-4">3.1 Payment Options:</h3>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li><strong>Full Payment:</strong> Complete payment due before service date</li>
+                    <li><strong>Deposit + Balance:</strong> 50% deposit required, balance due within 30 days</li>
+                    <li><strong>Payment Plans:</strong> Extended payment plans available for qualifying families</li>
+                    <li><strong>Insurance Claims:</strong> We assist with funeral insurance claim processing</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold text-black mb-4">3.2 Accepted Payment Methods:</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-black mb-2">Cash Payments</h4>
+                        <p class="text-gray-600 text-sm">Accepted at our offices with receipt provided</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-black mb-2">Bank Transfers</h4>
+                        <p class="text-gray-600 text-sm">Direct deposits to our business account</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-black mb-2">Card Payments</h4>
+                        <p class="text-gray-600 text-sm">Credit and debit cards accepted</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-black mb-2">Insurance Claims</h4>
+                        <p class="text-gray-600 text-sm">Direct billing to approved insurers</p>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-bold text-black mb-4">3.3 Late Payment Policy:</h3>
+                <div class="warning-box">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-exclamation-circle text-red-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-black mb-2">Important Payment Information</h4>
+                            <ul class="terms-list text-gray-700">
+                                <li>Late payment fees may apply after 30 days</li>
+                                <li>Services may be suspended for accounts over 60 days overdue</li>
+                                <li>We work with families to find payment solutions</li>
+                                <li>Financial hardship assistance available upon request</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Cancellation Policy -->
+            <div id="cancellation" class="terms-section section-anchor">
+                <div class="section-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-black mb-6">4. Cancellation Policy</h2>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    We understand that circumstances may require changes to funeral arrangements. Our cancellation policy is designed to be fair while protecting our business operations.
+                </p>
+                
+                <h3 class="text-xl font-bold text-black mb-4">4.1 Cancellation Timeline:</h3>
+                <ol class="numbered-list text-gray-700 mb-6">
+                    <li><strong>More than 48 hours before service:</strong> Full refund minus 10% administrative fee</li>
+                    <li><strong>24-48 hours before service:</strong> 75% refund of payments made</li>
+                    <li><strong>Less than 24 hours before service:</strong> 50% refund of payments made</li>
+                    <li><strong>Day of service:</strong> No refund available for services already rendered</li>
+                </ol>
+                
+                <h3 class="text-xl font-bold text-black mb-4">4.2 Non-Refundable Items:</h3>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li>Custom-ordered coffins or caskets</li>
+                    <li>Personalized memorial items</li>
+                    <li>Third-party services already contracted</li>
+                    <li>Embalming services already performed</li>
+                    <li>Flowers and catering orders placed</li>
+                </ul>
+                
+                <div class="info-box">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-phone text-blue-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-black mb-2">Emergency Changes</h4>
+                            <p class="text-gray-700">
+                                For emergency situations requiring immediate changes, please contact us at 0796412723. We will work with you to find the best solution possible under the circumstances.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Liability & Insurance -->
+            <div id="liability" class="terms-section section-anchor">
+                <div class="section-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-black mb-6">5. Liability & Insurance</h2>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Sasalethu Funeral Services maintains comprehensive insurance coverage and operates with the highest standards of professional care. However, certain limitations apply to our liability.
+                </p>
+                
+                <h3 class="text-xl font-bold text-black mb-4">5.1 Our Insurance Coverage:</h3>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li>Professional indemnity insurance</li>
+                    <li>Public liability coverage</li>
+                    <li>Vehicle and transportation insurance</li>
+                    <li>Property and equipment coverage</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold text-black mb-4">5.2 Limitation of Liability:</h3>
+                <div class="warning-box">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-gavel text-red-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-black mb-2">Legal Limitations</h4>
+                            <ul class="terms-list text-gray-700">
+                                <li>Our liability is limited to the value of services contracted</li>
+                                <li>We are not liable for delays caused by circumstances beyond our control</li>
+                                <li>Third-party service providers are responsible for their own actions</li>
+                                <li>Clients are responsible for providing accurate information</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-bold text-black mb-4">5.3 Force Majeure:</h3>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    We are not liable for delays or inability to perform services due to circumstances beyond our reasonable control, including but not limited to:
+                </p>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li>Natural disasters or severe weather</li>
+                    <li>Government regulations or restrictions</li>
+                    <li>Labor strikes or transportation disruptions</li>
+                    <li>Public health emergencies</li>
+                </ul>
+            </div>
+
+            <!-- 6. Privacy Policy -->
+            <div id="privacy" class="terms-section section-anchor">
+                <div class="section-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-black mb-6">6. Privacy Policy</h2>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    We are committed to protecting your privacy and handling your personal information with the utmost care and confidentiality. This section outlines how we collect, use, and protect your information.
+                </p>
+                
+                <h3 class="text-xl font-bold text-black mb-4">6.1 Information We Collect:</h3>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li><strong>Personal Information:</strong> Names, addresses, phone numbers, email addresses</li>
+                    <li><strong>Service Information:</strong> Details about the deceased and service preferences</li>
+                    <li><strong>Payment Information:</strong> Billing details and payment method information</li>
+                    <li><strong>Communication Records:</strong> Correspondence and service discussions</li>
+                </ul>
+                
+                <h3 class="text-xl font-bold text-black mb-4">6.2 How We Use Your Information:</h3>
+                <ol class="numbered-list text-gray-700 mb-6">
+                    <li>To provide and coordinate funeral services</li>
+                    <li>To communicate with you about arrangements</li>
+                    <li>To process payments and maintain records</li>
+                    <li>To comply with legal and regulatory requirements</li>
+                    <li>To improve our services (with your consent)</li>
+                </ol>
+                
+                <h3 class="text-xl font-bold text-black mb-4">6.3 Information Protection:</h3>
+                <div class="highlight-box">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-shield-alt text-amber-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-black mb-2">Your Privacy is Protected</h4>
+                            <ul class="terms-list text-gray-700">
+                                <li>We never sell or share your personal information with third parties</li>
+                                <li>All staff sign confidentiality agreements</li>
+                                <li>Records are stored securely and access is limited</li>
+                                <li>Information is retained only as long as legally required</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-bold text-black mb-4">6.4 Your Rights:</h3>
+                <ul class="terms-list text-gray-700 mb-6">
+                    <li>Right to access your personal information</li>
+                    <li>Right to correct inaccurate information</li>
+                    <li>Right to request deletion of information (subject to legal requirements)</li>
+                    <li>Right to withdraw consent for marketing communications</li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-card">
+                <h3 class="text-2xl font-bold text-black mb-6">Questions About These Terms?</h3>
+                <p class="text-gray-700 mb-6">
+                    If you have any questions about these Terms and Conditions or need clarification on any aspect of our services, please don't hesitate to contact us.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 text-left">
+                    <div>
+                        <h4 class="font-bold text-black mb-3">Contact Information</h4>
+                        <div class="space-y-2 text-gray-700">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-phone text-black w-4"></i>
+                                <span>0796412723</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-envelope text-black w-4"></i>
+                                <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-map-marker-alt text-black w-4"></i>
+                                <span>646 Section E, Nondweni, Nqutu 3135</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-black mb-3">Business Information</h4>
+                        <div class="space-y-2 text-gray-700">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-certificate text-black w-4"></i>
+                                <span>Registration: B2009183826</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-building text-black w-4"></i>
+                                <span>Enterprise: 9281747171</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-clock text-black w-4"></i>
+                                <span>Available 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-gray-300">
+                    <p class="text-sm text-gray-600">
+                        These terms are governed by South African law. Any disputes will be resolved through the appropriate South African courts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-black">Sasalethu</h3>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6 max-w-md">
+                        Honoring every life with dignity and providing unwavering support to families during their most difficult times.
+                    </p>
+                    
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>Registration: B2009183826</p>
+                        <p>Enterprise: 9281747171</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-600 hover:text-black transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-gray-600 hover:text-black transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-600 hover:text-black transition-colors">Services</a></li>
+                        <li><a href="plans.html" class="text-gray-600 hover:text-black transition-colors">Funeral Plans</a></li>
+                        <li><a href="contact.html" class="text-gray-600 hover:text-black transition-colors">Contact</a></li>
+                        <li><a href="quote.html" class="text-gray-600 hover:text-black transition-colors">Get Quote</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Contact</h4>
+                    <div class="space-y-3 text-gray-600">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-black mt-1 w-4"></i>
+                            <span>0796412723</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-black mt-1 w-4"></i>
+                            <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-black mt-1 w-4"></i>
+                            <span>646 Section E, Nondweni, Nqutu 3135</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider-line w-full h-4 mb-8"></div>
+            
+            <div class="text-center">
+                <p class="text-gray-500">&copy; 2025 Sasalethu Funeral Services. All rights reserved|| Powered by Coderise Collective</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="back-to-top" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-white');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white');
+                navbar.classList.add('bg-white/95');
+            }
+        });
+
+        // Back to top functionality
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Highlight current section in navigation
+        const sections = document.querySelectorAll('.section-anchor');
+        const tocItems = document.querySelectorAll('.toc-item');
+
+        function highlightCurrentSection() {
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 150 && rect.bottom >= 150) {
+                    currentSection = section.id;
+                }
+            });
+
+            tocItems.forEach(item => {
+                const href = item.getAttribute('href');
+                if (href === `#${currentSection}`) {
+                    item.style.borderColor = '#000';
+                    item.style.background = '#f8fafc';
+                } else {
+                    item.style.borderColor = '#e2e8f0';
+                    item.style.background = 'white';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightCurrentSection);
+        highlightCurrentSection(); // Initial call
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990f74feb6c973b4',t:'MTc2MDg2ODMyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

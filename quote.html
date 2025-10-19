@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="sas.jpeg">
+    <title>Get Quote - Sasalethu Funeral Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .slide-up {
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .elegant-card {
+            transition: all 0.4s ease;
+        }
+        
+        .elegant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .divider-line {
+            position: relative;
+        }
+        
+        .divider-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #000, transparent);
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: #cbd5e1;
+        }
+        
+        .service-card.selected {
+            border-color: #000;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-card.selected .service-icon {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: #64748b;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .form-input:focus {
+            border-color: #000;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+            outline: none;
+        }
+        
+        .form-input:hover {
+            border-color: #cbd5e1;
+        }
+        
+        .quote-summary {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .price-range {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: #000;
+            color: white;
+        }
+        
+        .step.completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .step.inactive {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+        
+        .step-line {
+            width: 60px;
+            height: 2px;
+            background: #e2e8f0;
+            margin: 0 1rem;
+        }
+        
+        .step-line.completed {
+            background: #10b981;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .loading-spinner {
+            border: 2px solid #f3f4f6;
+            border-top: 2px solid #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: #cbd5e1;
+        }
+        
+        .package-card.selected {
+            border-color: #000;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .package-card.recommended {
+            border-color: #10b981;
+            position: relative;
+        }
+        
+        .package-card.recommended::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .addon-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .addon-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .addon-item.selected {
+            border-color: #000;
+            background: #f8fafc;
+        }
+        
+        .quote-breakdown {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.125rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">S</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-black tracking-tight">Sasalethu</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Funeral Services</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Services</a>
+                    <a href="plans.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Plans</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Contact</a>
+                    <div class="w-px h-6 bg-gray-300"></div>
+                    <span class="text-black font-semibold border-b-2 border-black pb-1">Get Quote</span>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white z-50 lg:hidden">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-12">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-black">Sasalethu</h2>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    <button id="close-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="flex-1 flex flex-col justify-center space-y-8">
+                    <a href="index.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Home</a>
+                    <a href="about.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">About</a>
+                    <a href="services.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Services</a>
+                    <a href="plans.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Plans</a>
+                    <a href="contact.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Contact</a>
+                    <span class="text-3xl font-bold text-black mobile-nav-link">Get Quote</span>
+                </nav>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="slide-up text-center">
+                <!-- Breadcrumb -->
+                <div class="mb-8">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200">
+                        <a href="index.html" class="text-sm text-gray-600 hover:text-black transition-colors">Home</a>
+                        <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        <span class="text-sm text-black font-medium">Get Quote</span>
+                    </div>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="text-5xl lg:text-7xl font-light text-gradient mb-6 leading-tight">
+                    Get Your Quote
+                </h1>
+                
+                <div class="divider-line w-24 h-4 mx-auto mb-8"></div>
+                
+                <p class="text-xl lg:text-2xl text-gray-600 font-light leading-relaxed max-w-4xl mx-auto mb-12">
+                    Get a personalized quote for our funeral services. We'll help you find the right package that honors your loved one with dignity and fits your budget.
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">24/7</div>
+                        <p class="text-gray-600">Available Support</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">2 Hours</div>
+                        <p class="text-gray-600">Quote Response Time</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">No Cost</div>
+                        <p class="text-gray-600">Free Consultation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Form -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Form Column -->
+                <div class="lg:col-span-2">
+                    <!-- Step Indicator -->
+                    <div class="step-indicator mb-12">
+                        <div class="step active" id="step-1">1</div>
+                        <div class="step-line" id="line-1"></div>
+                        <div class="step inactive" id="step-2">2</div>
+                        <div class="step-line" id="line-2"></div>
+                        <div class="step inactive" id="step-3">3</div>
+                        <div class="step-line" id="line-3"></div>
+                        <div class="step inactive" id="step-4">4</div>
+                    </div>
+                    
+                    <!-- Success/Error Messages -->
+                    <div id="success-message" class="success-message">
+                        <i class="fas fa-check-circle text-2xl"></i>
+                        <div>
+                            <h3 class="font-bold text-lg">Quote Request Submitted Successfully!</h3>
+                            <p>We'll contact you within 2 hours with your personalized quote and consultation details.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="error-message" class="error-message">
+                        <i class="fas fa-exclamation-circle text-xl"></i>
+                        <span>Please complete all required fields before proceeding.</span>
+                    </div>
+                    
+                    <!-- Quote Form -->
+                    <form id="quote-form" class="bg-white border-2 border-gray-200 rounded-2xl p-8">
+                        <!-- Step 1: Service Type -->
+                        <div class="form-section active" id="section-1">
+                            <h2 class="text-3xl font-bold text-black mb-6">Select Service Type</h2>
+                            <p class="text-gray-600 mb-8">Choose the type of funeral service you need. You can customize details in the next steps.</p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="service-card p-6 rounded-xl" data-service="traditional" data-price="15000-25000">
+                                    <div class="service-icon">
+                                        <i class="fas fa-church"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black mb-3 text-center">Traditional Funeral</h3>
+                                    <p class="text-gray-600 text-center mb-4">Complete traditional service with viewing, ceremony, and burial</p>
+                                    <div class="text-center">
+                                        <span class="text-lg font-bold text-black">R15,000 - R25,000</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="service-card p-6 rounded-xl" data-service="memorial" data-price="8000-15000">
+                                    <div class="service-icon">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black mb-3 text-center">Memorial Service</h3>
+                                    <p class="text-gray-600 text-center mb-4">Celebration of life ceremony without burial service</p>
+                                    <div class="text-center">
+                                        <span class="text-lg font-bold text-black">R8,000 - R15,000</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="service-card p-6 rounded-xl" data-service="cremation" data-price="12000-20000">
+                                    <div class="service-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black mb-3 text-center">Cremation Service</h3>
+                                    <p class="text-gray-600 text-center mb-4">Complete cremation service with ceremony options</p>
+                                    <div class="text-center">
+                                        <span class="text-lg font-bold text-black">R12,000 - R20,000</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="service-card p-6 rounded-xl" data-service="direct" data-price="5000-10000">
+                                    <div class="service-icon">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-black mb-3 text-center">Direct Burial</h3>
+                                    <p class="text-gray-600 text-center mb-4">Simple burial service without ceremony</p>
+                                    <div class="text-center">
+                                        <span class="text-lg font-bold text-black">R5,000 - R10,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Package Selection -->
+                        <div class="form-section" id="section-2">
+                            <h2 class="text-3xl font-bold text-black mb-6">Choose Package</h2>
+                            <p class="text-gray-600 mb-8">Select a package that best fits your needs and budget. All packages can be customized.</p>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="package-card p-6 rounded-xl" data-package="basic" data-price="8000">
+                                    <h3 class="text-xl font-bold text-black mb-4 text-center">Basic Package</h3>
+                                    <div class="text-center mb-6">
+                                        <span class="text-3xl font-bold text-black">R8,000</span>
+                                    </div>
+                                    <ul class="space-y-3 text-gray-600 mb-6">
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Basic coffin</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Transportation</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Basic ceremony</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Burial arrangements</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="package-card recommended p-6 rounded-xl" data-package="standard" data-price="15000">
+                                    <h3 class="text-xl font-bold text-black mb-4 text-center">Standard Package</h3>
+                                    <div class="text-center mb-6">
+                                        <span class="text-3xl font-bold text-black">R15,000</span>
+                                    </div>
+                                    <ul class="space-y-3 text-gray-600 mb-6">
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Quality coffin</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Transportation</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Full ceremony</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Viewing service</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Flowers included</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="package-card p-6 rounded-xl" data-package="premium" data-price="25000">
+                                    <h3 class="text-xl font-bold text-black mb-4 text-center">Premium Package</h3>
+                                    <div class="text-center mb-6">
+                                        <span class="text-3xl font-bold text-black">R25,000</span>
+                                    </div>
+                                    <ul class="space-y-3 text-gray-600 mb-6">
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Premium coffin</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Luxury transportation</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Full ceremony</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Extended viewing</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Premium flowers</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-3"></i>Catering included</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Add-ons -->
+                        <div class="form-section" id="section-3">
+                            <h2 class="text-3xl font-bold text-black mb-6">Additional Services</h2>
+                            <p class="text-gray-600 mb-8">Enhance your service with these optional add-ons. Select any that apply.</p>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="addon-item" data-addon="flowers" data-price="500">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-seedling text-green-600"></i>
+                                            <div>
+                                                <h4 class="font-bold text-black">Additional Flowers</h4>
+                                                <p class="text-sm text-gray-600">Extra floral arrangements</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-bold text-black">+R500</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="addon-item" data-addon="music" data-price="300">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-music text-blue-600"></i>
+                                            <div>
+                                                <h4 class="font-bold text-black">Live Music</h4>
+                                                <p class="text-sm text-gray-600">Professional musicians</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-bold text-black">+R300</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="addon-item" data-addon="photography" data-price="800">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-camera text-purple-600"></i>
+                                            <div>
+                                                <h4 class="font-bold text-black">Photography</h4>
+                                                <p class="text-sm text-gray-600">Professional photo service</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-bold text-black">+R800</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="addon-item" data-addon="catering" data-price="1200">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-utensils text-orange-600"></i>
+                                            <div>
+                                                <h4 class="font-bold text-black">Catering Service</h4>
+                                                <p class="text-sm text-gray-600">Food for 50 people</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-bold text-black">+R1,200</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="addon-item" data-addon="transport" data-price="600">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-bus text-gray-600"></i>
+                                            <div>
+                                                <h4 class="font-bold text-black">Family Transport</h4>
+                                                <p class="text-sm text-gray-600">Additional vehicles</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-bold text-black">+R600</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="addon-item" data-addon="memorial" data-price="400">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-bookmark text-red-600"></i>
+                                            <div>
+                                                <h4 class="font-bold text-black">Memorial Cards</h4>
+                                                <p class="text-sm text-gray-600">Custom printed cards</p>
+                                            </div>
+                                        </div>
+                                        <span class="font-bold text-black">+R400</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Contact Information -->
+                        <div class="form-section" id="section-4">
+                            <h2 class="text-3xl font-bold text-black mb-6">Your Information</h2>
+                            <p class="text-gray-600 mb-8">Please provide your contact details so we can send you the personalized quote.</p>
+                            
+                            <div class="space-y-6">
+                                <!-- Personal Information -->
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                        <input type="text" id="first-name" name="firstName" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter your first name">
+                                    </div>
+                                    <div>
+                                        <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                        <input type="text" id="last-name" name="lastName" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter your last name">
+                                    </div>
+                                </div>
+                                
+                                <!-- Contact Information -->
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                        <input type="email" id="email" name="email" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="your.email@example.com">
+                                    </div>
+                                    <div>
+                                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="0XX XXX XXXX">
+                                    </div>
+                                </div>
+                                
+                                <!-- Service Details -->
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="service-date" class="block text-sm font-medium text-gray-700 mb-2">Preferred Service Date</label>
+                                        <input type="date" id="service-date" name="serviceDate" class="form-input w-full px-4 py-3 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">Service Location</label>
+                                        <input type="text" id="location" name="location" class="form-input w-full px-4 py-3 rounded-lg" placeholder="City or area">
+                                    </div>
+                                </div>
+                                
+                                <!-- Additional Information -->
+                                <div>
+                                    <label for="additional-info" class="block text-sm font-medium text-gray-700 mb-2">Additional Information</label>
+                                    <textarea id="additional-info" name="additionalInfo" rows="4" class="form-input w-full px-4 py-3 rounded-lg resize-none" placeholder="Any special requests or additional details..."></textarea>
+                                </div>
+                                
+                                <!-- Preferred Contact -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">Preferred Contact Method *</label>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                            <input type="radio" name="contactMethod" value="phone" required class="text-black focus:ring-black">
+                                            <span class="text-sm font-medium">Phone Call</span>
+                                        </label>
+                                        <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                            <input type="radio" name="contactMethod" value="email" required class="text-black focus:ring-black">
+                                            <span class="text-sm font-medium">Email</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Privacy Agreement -->
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex items-start space-x-3">
+                                        <input type="checkbox" id="privacy" name="privacy" required class="mt-1 text-black focus:ring-black">
+                                        <label for="privacy" class="text-sm text-gray-600 leading-relaxed">
+                                            I agree to receive a personalized quote and consultation from Sasalethu Funeral Services. My information will be kept confidential and used only for funeral service purposes. *
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between items-center pt-8 border-t border-gray-200">
+                            <button type="button" id="prev-btn" class="bg-gray-100 text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition-all duration-300 hidden">
+                                <i class="fas fa-arrow-left mr-2"></i>Previous
+                            </button>
+                            
+                            <button type="button" id="next-btn" class="bg-black text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 ml-auto">
+                                Next<i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            
+                            <button type="submit" id="submit-btn" class="bg-black text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 ml-auto hidden">
+                                <span id="submit-text">Get My Quote</span>
+                                <div id="submit-spinner" class="loading-spinner ml-3 hidden"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Quote Summary Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="quote-summary">
+                        <h3 class="text-2xl font-bold text-black mb-6">Quote Summary</h3>
+                        
+                        <div id="quote-details">
+                            <div class="text-center py-12">
+                                <i class="fas fa-clipboard-list text-4xl text-gray-300 mb-4"></i>
+                                <p class="text-gray-500">Select a service to see pricing details</p>
+                            </div>
+                        </div>
+                        
+                        <div id="quote-breakdown" class="quote-breakdown hidden">
+                            <h4 class="font-bold text-black mb-4">Price Breakdown</h4>
+                            <div id="breakdown-items"></div>
+                        </div>
+                        
+                        <!-- Contact Info -->
+                        <div class="mt-8 pt-6 border-t border-gray-300">
+                            <h4 class="font-bold text-black mb-4">Need Help?</h4>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-phone text-black w-4"></i>
+                                    <span>0796412723</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-envelope text-black w-4"></i>
+                                    <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-clock text-black w-4"></i>
+                                    <span>Available 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-black">Sasalethu</h3>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6 max-w-md">
+                        Honoring every life with dignity and providing unwavering support to families during their most difficult times.
+                    </p>
+                    
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>Registration: B2009183826</p>
+                        <p>Enterprise: 9281747171</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-600 hover:text-black transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-gray-600 hover:text-black transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-600 hover:text-black transition-colors">Services</a></li>
+                        <li><a href="plans.html" class="text-gray-600 hover:text-black transition-colors">Funeral Plans</a></li>
+                        <li><a href="contact.html" class="text-gray-600 hover:text-black transition-colors">Contact</a></li>
+                        <li><a href="quote.html" class="text-gray-600 hover:text-black transition-colors">Qoutes</a></li>
+                        <li><a href="terms.html" class="text-gray-600 hover:text-black transition-colors">Terms & Condtions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Contact</h4>
+                    <div class="space-y-3 text-gray-600">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-black mt-1 w-4"></i>
+                            <span>0796412723</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-black mt-1 w-4"></i>
+                            <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-black mt-1 w-4"></i>
+                            <span>646 Section E, Nondweni, Nqutu 3135</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider-line w-full h-4 mb-8"></div>
+            
+            <div class="text-center">
+                <p class="text-gray-500">&copy; 2025 Sasalethu Funeral Services. All rights reserved||Powered By Coderise Collective</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-white');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white');
+                navbar.classList.add('bg-white/95');
+            }
+        });
+
+        // Quote form functionality
+        let currentStep = 1;
+        const totalSteps = 4;
+        let selectedService = null;
+        let selectedPackage = null;
+        let selectedAddons = [];
+        let basePrice = 0;
+        let packagePrice = 0;
+        let addonsPrice = 0;
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const quoteForm = document.getElementById('quote-form');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+
+        // Service selection
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedService = this.dataset.service;
+                const priceRange = this.dataset.price.split('-');
+                basePrice = parseInt(priceRange[0]);
+                updateQuoteSummary();
+            });
+        });
+
+        // Package selection
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedPackage = this.dataset.package;
+                packagePrice = parseInt(this.dataset.price);
+                updateQuoteSummary();
+            });
+        });
+
+        // Addon selection
+        document.querySelectorAll('.addon-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const addon = this.dataset.addon;
+                const price = parseInt(this.dataset.price);
+                
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedAddons = selectedAddons.filter(a => a.addon !== addon);
+                } else {
+                    this.classList.add('selected');
+                    selectedAddons.push({ addon, price });
+                }
+                
+                addonsPrice = selectedAddons.reduce((total, addon) => total + addon.price, 0);
+                updateQuoteSummary();
+            });
+        });
+
+        // Update quote summary
+        function updateQuoteSummary() {
+            const quoteDetails = document.getElementById('quote-details');
+            const quoteBreakdown = document.getElementById('quote-breakdown');
+            const breakdownItems = document.getElementById('breakdown-items');
+            
+            if (selectedService || selectedPackage || selectedAddons.length > 0) {
+                const totalPrice = packagePrice + addonsPrice;
+                
+                let summaryHTML = `
+                    <div class="price-range">
+                        <div class="text-2xl font-bold mb-2">Estimated Total</div>
+                        <div class="text-3xl font-bold">R${totalPrice.toLocaleString()}</div>
+                    </div>
+                `;
+                
+                if (selectedService) {
+                    summaryHTML += `
+                        <div class="mb-4">
+                            <h4 class="font-bold text-black mb-2">Service Type</h4>
+                            <p class="text-gray-600 capitalize">${selectedService.replace('-', ' ')} Service</p>
+                        </div>
+                    `;
+                }
+                
+                if (selectedPackage) {
+                    summaryHTML += `
+                        <div class="mb-4">
+                            <h4 class="font-bold text-black mb-2">Package</h4>
+                            <p class="text-gray-600 capitalize">${selectedPackage} Package</p>
+                        </div>
+                    `;
+                }
+                
+                if (selectedAddons.length > 0) {
+                    summaryHTML += `
+                        <div class="mb-4">
+                            <h4 class="font-bold text-black mb-2">Add-ons</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                ${selectedAddons.map(addon => `<li class="capitalize">${addon.addon.replace('-', ' ')}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                quoteDetails.innerHTML = summaryHTML;
+                
+                // Update breakdown
+                let breakdownHTML = '';
+                if (packagePrice > 0) {
+                    breakdownHTML += `
+                        <div class="breakdown-item">
+                            <span class="capitalize">${selectedPackage} Package</span>
+                            <span>R${packagePrice.toLocaleString()}</span>
+                        </div>
+                    `;
+                }
+                
+                selectedAddons.forEach(addon => {
+                    breakdownHTML += `
+                        <div class="breakdown-item">
+                            <span class="capitalize">${addon.addon.replace('-', ' ')}</span>
+                            <span>R${addon.price.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+                
+                if (breakdownHTML) {
+                    breakdownHTML += `
+                        <div class="breakdown-item">
+                            <span>Total Estimate</span>
+                            <span>R${totalPrice.toLocaleString()}</span>
+                        </div>
+                    `;
+                    breakdownItems.innerHTML = breakdownHTML;
+                    quoteBreakdown.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Step navigation
+        function showStep(step) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show current section
+            document.getElementById(`section-${step}`).classList.add('active');
+            
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                const lineEl = document.getElementById(`line-${i}`);
+                
+                if (i < step) {
+                    stepEl.className = 'step completed';
+                    if (lineEl) lineEl.classList.add('completed');
+                } else if (i === step) {
+                    stepEl.className = 'step active';
+                    if (lineEl) lineEl.classList.remove('completed');
+                } else {
+                    stepEl.className = 'step inactive';
+                    if (lineEl) lineEl.classList.remove('completed');
+                }
+            }
+            
+            // Update navigation buttons
+            prevBtn.classList.toggle('hidden', step === 1);
+            nextBtn.classList.toggle('hidden', step === totalSteps);
+            submitBtn.classList.toggle('hidden', step !== totalSteps);
+        }
+
+        function validateStep(step) {
+            switch (step) {
+                case 1:
+                    return selectedService !== null;
+                case 2:
+                    return selectedPackage !== null;
+                case 3:
+                    return true; // Add-ons are optional
+                case 4:
+                    const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'contactMethod', 'privacy'];
+                    return requiredFields.every(field => {
+                        const element = document.querySelector(`[name="${field}"]`);
+                        if (element.type === 'radio') {
+                            return document.querySelector(`[name="${field}"]:checked`) !== null;
+                        } else if (element.type === 'checkbox') {
+                            return element.checked;
+                        } else {
+                            return element.value.trim() !== '';
+                        }
+                    });
+                default:
+                    return true;
+            }
+        }
+
+        // Navigation event listeners
+        nextBtn.addEventListener('click', function() {
+            if (validateStep(currentStep)) {
+                errorMessage.style.display = 'none';
+                currentStep++;
+                showStep(currentStep);
+            } else {
+                errorMessage.style.display = 'flex';
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        prevBtn.addEventListener('click', function() {
+            currentStep--;
+            showStep(currentStep);
+            errorMessage.style.display = 'none';
+        });
+
+        // Form submission
+        quoteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateStep(4)) {
+                errorMessage.style.display = 'flex';
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            
+            errorMessage.style.display = 'none';
+            
+            // Show loading state
+            const submitText = document.getElementById('submit-text');
+            const submitSpinner = document.getElementById('submit-spinner');
+            
+            submitBtn.disabled = true;
+            submitText.textContent = 'Submitting...';
+            submitSpinner.classList.remove('hidden');
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitText.textContent = 'Get My Quote';
+                submitSpinner.classList.add('hidden');
+                
+                // Show success message
+                successMessage.style.display = 'flex';
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Reset form
+                quoteForm.reset();
+                currentStep = 1;
+                selectedService = null;
+                selectedPackage = null;
+                selectedAddons = [];
+                packagePrice = 0;
+                addonsPrice = 0;
+                
+                // Reset UI
+                document.querySelectorAll('.service-card, .package-card, .addon-item').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                showStep(1);
+                
+                // Reset quote summary
+                document.getElementById('quote-details').innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-clipboard-list text-4xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500">Select a service to see pricing details</p>
+                    </div>
+                `;
+                document.getElementById('quote-breakdown').classList.add('hidden');
+                
+            }, 2000);
+        });
+
+        // Phone number formatting
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    value = value;
+                } else if (value.length <= 6) {
+                    value = value.slice(0, 3) + ' ' + value.slice(3);
+                } else {
+                    value = value.slice(0, 3) + ' ' + value.slice(3, 6) + ' ' + value.slice(6, 10);
+                }
+            }
+            e.target.value = value;
+        });
+
+        // Form validation styling
+        const formInputs = document.querySelectorAll('.form-input');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.classList.add('border-red-500');
+                    this.classList.remove('border-gray-200');
+                } else {
+                    this.classList.remove('border-red-500');
+                    this.classList.add('border-gray-200');
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.classList.contains('border-red-500') && this.value.trim()) {
+                    this.classList.remove('border-red-500');
+                    this.classList.add('border-gray-200');
+                }
+            });
+        });
+
+        // Auto-hide success message
+        setTimeout(() => {
+            if (successMessage.style.display === 'flex') {
+                successMessage.style.display = 'none';
+            }
+        }, 15000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990f5d2813ba73b4',t:'MTc2MDg2NzM1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

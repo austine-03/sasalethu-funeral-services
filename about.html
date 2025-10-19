@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="sas.jpeg">
+    <title>About Us - Sasalethu Funeral Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .slide-up {
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .elegant-card {
+            transition: all 0.4s ease;
+        }
+        
+        .elegant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .divider-line {
+            position: relative;
+        }
+        
+        .divider-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #000, transparent);
+        }
+        
+        .timeline-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .value-card {
+            transition: all 0.5s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .value-card:hover .value-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .value-icon {
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">S</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-black tracking-tight">Sasalethu</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Funeral Services</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Home</a>
+                    <a href="about.html" class="text-black font-semibold border-b-2 border-black pb-1">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Services</a>
+                    <a href="plans.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Plans</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Contact</a>
+                    <div class="w-px h-6 bg-gray-300"></div>
+                    <a href="quote.html" class="bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl">Get Quote</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white z-50 lg:hidden">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-12">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-black">Sasalethu</h2>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    <button id="close-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="flex-1 flex flex-col justify-center space-y-8">
+                    <a href="index.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Home</a>
+                    <a href="about.html" class="text-3xl font-bold text-black mobile-nav-link">About</a>
+                    <a href="services.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Services</a>
+                    <a href="plans.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Plans</a>
+                    <a href="contact.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Contact</a>
+                </nav>
+                
+                <div class="mt-auto">
+                    <a href="quote.html" class="block bg-black text-white px-8 py-4 rounded-full text-xl font-medium hover:bg-gray-800 transition-colors text-center mobile-nav-link">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="slide-up text-center">
+                <!-- Breadcrumb -->
+                <div class="mb-8">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200">
+                        <a href="index.html" class="text-sm text-gray-600 hover:text-black transition-colors">Home</a>
+                        <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        <span class="text-sm text-black font-medium">About Us</span>
+                    </div>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="text-5xl lg:text-7xl font-light text-gradient mb-6 leading-tight">
+                    Our Story
+                </h1>
+                
+                <div class="divider-line w-24 h-4 mx-auto mb-8"></div>
+                
+                <p class="text-xl lg:text-2xl text-gray-600 font-light leading-relaxed max-w-4xl mx-auto">
+                    Built on compassion, driven by purpose, and dedicated to honoring every life with dignity and respect.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Content -->
+                <div class="slide-up">
+                    <div class="mb-6">
+                        <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Our Founders</span>
+                    </div>
+                    
+                    <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                        Visionary Leadership
+                    </h2>
+                    
+                    <div class="divider-line w-16 h-4 mb-8"></div>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                        In 2009, two remarkable women came together with a shared vision: to provide families across KwaZulu-Natal with compassionate, professional funeral services during their most difficult moments.
+                    </p>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed mb-10">
+                        Nomusa Cleopatra Khumalo and Sibongile Ethel Sithebe founded Sasalethu Funeral Services with deep roots in their communities and an unwavering commitment to treating every family with dignity and respect.
+                    </p>
+                    
+                    <!-- Founders Cards -->
+                    <div class="space-y-6">
+                        <div class="elegant-card bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                                        <svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-black mb-3">Nomusa Cleopatra Khumalo</h3>
+                                    <p class="text-gray-600 leading-relaxed">Co-founder and visionary leader, bringing years of community service and deep understanding of cultural traditions to every family we serve.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="elegant-card bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                                        <svg class="w-10 h-10 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-black mb-3">Sibongile Ethel Sithebe</h3>
+                                    <p class="text-gray-600 leading-relaxed">Co-founder and operational excellence leader, ensuring every detail is handled with precision and care, from planning to execution.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Card -->
+                <div class="slide-up">
+                    <div class="elegant-card bg-gradient-to-br from-black to-gray-800 text-white p-12 rounded-3xl shadow-2xl">
+                        <div class="text-center">
+                            <div class="grid grid-cols-2 gap-8 mb-10">
+                                <div>
+                                    <div class="text-4xl font-bold mb-2">15+</div>
+                                    <div class="text-sm text-gray-300 uppercase tracking-wider">Years of Service</div>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-bold mb-2">4</div>
+                                    <div class="text-sm text-gray-300 uppercase tracking-wider">Locations</div>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-bold mb-2">1000+</div>
+                                    <div class="text-sm text-gray-300 uppercase tracking-wider">Families Served</div>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-bold mb-2">24/7</div>
+                                    <div class="text-sm text-gray-300 uppercase tracking-wider">Available</div>
+                                </div>
+                            </div>
+                            
+                            <div class="w-16 h-px bg-white/30 mx-auto mb-8"></div>
+                            
+                            <blockquote class="text-xl font-light italic leading-relaxed">
+                                "Every family deserves compassionate care during their most difficult moments."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Our Journey</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Milestones of Growth
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-px h-full w-0.5 bg-gradient-to-b from-black via-gray-400 to-black"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-16">
+                    <!-- 2009 -->
+                    <div class="timeline-item relative flex items-center">
+                        <div class="flex-1 pr-8 text-right">
+                            <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+                                <h3 class="text-2xl font-bold text-black mb-4">Foundation</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Sasalethu Funeral Services was established by Nomusa Cleopatra Khumalo and Sibongile Ethel Sithebe with a mission to serve families with dignity and compassion.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-sm">2009</span>
+                        </div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    
+                    <!-- 2012 -->
+                    <div class="timeline-item relative flex items-center">
+                        <div class="flex-1 pr-8"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-sm">2012</span>
+                        </div>
+                        <div class="flex-1 pl-8">
+                            <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+                                <h3 class="text-2xl font-bold text-black mb-4">Expansion</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Extended our services to multiple locations across KwaZulu-Natal, bringing our compassionate care to more communities in need.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2016 -->
+                    <div class="timeline-item relative flex items-center">
+                        <div class="flex-1 pr-8 text-right">
+                            <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+                                <h3 class="text-2xl font-bold text-black mb-4">Recognition</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Achieved full licensing and recognition as a trusted funeral service provider, solidifying our commitment to professional excellence.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-sm">2016</span>
+                        </div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    
+                    <!-- 2020 -->
+                    <div class="timeline-item relative flex items-center">
+                        <div class="flex-1 pr-8"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-sm">2020</span>
+                        </div>
+                        <div class="flex-1 pl-8">
+                            <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+                                <h3 class="text-2xl font-bold text-black mb-4">Adaptation</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Adapted our services during challenging times, ensuring families continued to receive the support they needed while maintaining safety protocols.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2024 -->
+                    <div class="timeline-item relative flex items-center">
+                        <div class="flex-1 pr-8 text-right">
+                            <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+                                <h3 class="text-2xl font-bold text-black mb-4">Innovation</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Continuing to innovate and expand our services, embracing new technologies while maintaining our core values of compassion and dignity.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-bold text-sm">2024</span>
+                        </div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Our Foundation</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Core Values
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 font-light max-w-3xl mx-auto leading-relaxed">
+                    These principles guide every decision we make and every service we provide.
+                </p>
+            </div>
+            
+            <!-- Values Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="value-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 text-center">
+                    <div class="value-icon w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Compassion</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        We approach every family with genuine empathy, understanding that each loss is deeply personal and requires our most tender care.
+                    </p>
+                </div>
+                
+                <div class="value-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 text-center">
+                    <div class="value-icon w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Integrity</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Honesty and transparency guide all our interactions, ensuring families can trust us completely during their most vulnerable moments.
+                    </p>
+                </div>
+                
+                <div class="value-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 text-center">
+                    <div class="value-icon w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-crown text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Dignity</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Every life deserves to be honored with respect and reverence, regardless of circumstances or background.
+                    </p>
+                </div>
+                
+                <div class="value-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 text-center">
+                    <div class="value-icon w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-star text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Excellence</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        We strive for perfection in every detail, from initial planning to final arrangements, ensuring nothing is overlooked.
+                    </p>
+                </div>
+                
+                <div class="value-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 text-center">
+                    <div class="value-icon w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Community</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        We are deeply rooted in our communities, understanding local customs and traditions that make each service meaningful.
+                    </p>
+                </div>
+                
+                <div class="value-card bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 text-center">
+                    <div class="value-icon w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Support</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our commitment extends beyond the service itself, providing ongoing support and guidance throughout the grieving process.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-20 bg-gradient-to-br from-black to-gray-800 text-white">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Mission -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <i class="fas fa-compass text-3xl"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-light mb-8">
+                        Our <span class="font-bold">Mission</span>
+                    </h2>
+                    
+                    <div class="w-12 h-px bg-white/30 mx-auto mb-8"></div>
+                    
+                    <blockquote class="text-xl font-light leading-relaxed italic">
+                        "To honor every life with dignity and provide unwavering support to families during their most difficult times, ensuring that each farewell is a meaningful celebration of a life well-lived."
+                    </blockquote>
+                </div>
+                
+                <!-- Vision -->
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <i class="fas fa-eye text-3xl"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-light mb-8">
+                        Our <span class="font-bold">Vision</span>
+                    </h2>
+                    
+                    <div class="w-12 h-px bg-white/30 mx-auto mb-8"></div>
+                    
+                    <blockquote class="text-xl font-light leading-relaxed italic">
+                        "To be the most trusted and compassionate funeral service provider in KwaZulu-Natal, setting the standard for excellence in funeral care and community support."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center">
+            <div class="slide-up">
+                <div class="mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Get in Touch</span>
+                </div>
+                
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Let Us Help You
+                </h2>
+                
+                <div class="divider-line w-20 h-4 mx-auto mb-12"></div>
+                
+                <p class="text-xl text-gray-600 font-light leading-relaxed mb-16 max-w-3xl mx-auto">
+                    We're here to support you through every step of this difficult journey. Contact us anytime, day or night.
+                </p>
+                
+                <!-- Contact Options -->
+                <div class="grid md:grid-cols-2 gap-12 max-w-3xl mx-auto mb-16">
+                    <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 text-center">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-phone text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-black mb-4">Call Us Now</h3>
+                        <p class="text-gray-600 mb-4">Available 24/7 for immediate assistance</p>
+                        <a href="tel:0796412723" class="text-2xl font-bold text-black hover:text-gray-600 transition-colors">0796412723</a>
+                    </div>
+                    
+                    <div class="elegant-card bg-white p-8 rounded-2xl border border-gray-200 text-center">
+                        <div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-envelope text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-black mb-4">Email Us</h3>
+                        <p class="text-gray-600 mb-4">For detailed inquiries and planning</p>
+                        <a href="mailto:hlatshwayonkanyiso8@gmail.com" class="text-lg font-medium text-black hover:text-gray-600 transition-colors break-all">hlatshwayonkanyiso8@gmail.com</a>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="contact.html" class="bg-black text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Contact Us Today
+                    </a>
+                    <a href="quote.html" class="border-2 border-black text-black px-8 py-4 rounded-full font-medium hover:bg-black hover:text-white transition-all duration-300">
+                        Request Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-black">Sasalethu</h3>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6 max-w-md">
+                        Honoring every life with dignity and providing unwavering support to families during their most difficult times.
+                    </p>
+                    
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>Registration: B2009183826</p>
+                        <p>Enterprise: 9281747171</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-600 hover:text-black transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-black font-medium">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-600 hover:text-black transition-colors">Services</a></li>
+                        <li><a href="plans.html" class="text-gray-600 hover:text-black transition-colors">Funeral Plans</a></li>
+                        <li><a href="contact.html" class="text-gray-600 hover:text-black transition-colors">Contact</a></li>
+                        <li><a href="quote.html" class="text-gray-600 hover:text-black transition-colors">Quotes</a></li>
+                        <li><a href="terms.html" class="text-gray-600 hover:text-black transition-colors">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Contact</h4>
+                    <div class="space-y-3 text-gray-600">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-black mt-1 w-4"></i>
+                            <span>0796412723</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-black mt-1 w-4"></i>
+                            <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-black mt-1 w-4"></i>
+                            <span>646 Section E, Nondweni, Nqutu 3135</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider-line w-full h-4 mb-8"></div>
+            
+            <div class="text-center">
+                <p class="text-gray-500">&copy; 2025 Sasalethu Funeral Services. All rights reserved.|| Powered By Coderise Collective</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu when clicking on nav links
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-white');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white');
+                navbar.classList.add('bg-white/95');
+            }
+        });
+
+        // Timeline animation on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990f2f81473c4ed4',t:'MTc2MDg2NTQ4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

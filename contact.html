@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="sas.jpeg">
+    <title>Contact Us - Sasalethu Funeral Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .slide-up {
+            animation: slideUp 1s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .elegant-card {
+            transition: all 0.4s ease;
+        }
+        
+        .elegant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .divider-line {
+            position: relative;
+        }
+        
+        .divider-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #000, transparent);
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            border-color: #000;
+        }
+        
+        .contact-icon {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .form-input:focus {
+            border-color: #000;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+            outline: none;
+        }
+        
+        .form-input:hover {
+            border-color: #cbd5e1;
+        }
+        
+        .emergency-banner {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emergency-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .office-hours {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .map-container {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            min-height: 300px;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+            color: #64748b;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .social-link.facebook:hover {
+            background: #1877f2;
+            border-color: #1877f2;
+            color: white;
+        }
+        
+        .social-link.whatsapp:hover {
+            background: #25d366;
+            border-color: #25d366;
+            color: white;
+        }
+        
+        .social-link.email:hover {
+            background: #000;
+            border-color: #000;
+            color: white;
+        }
+        
+        .social-link.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border-color: #e1306c;
+            color: white;
+        }
+        
+        .social-link.twitter:hover {
+            background: #1da1f2;
+            border-color: #1da1f2;
+            color: white;
+        }
+        
+        .social-link.linkedin:hover {
+            background: #0077b5;
+            border-color: #0077b5;
+            color: white;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .quote-icon {
+            font-size: 3rem;
+            color: #e2e8f0;
+            line-height: 1;
+        }
+        
+        .loading-spinner {
+            border: 2px solid #f3f4f6;
+            border-top: 2px solid #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white font-sans">
+
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">S</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-black tracking-tight">Sasalethu</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Funeral Services</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">About</a>
+                    <a href="services.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Services</a>
+                    <a href="plans.html" class="text-gray-700 hover:text-black font-medium transition-colors duration-300">Plans</a>
+                    <a href="contact.html" class="text-black font-semibold border-b-2 border-black pb-1">Contact</a>
+                    <div class="w-px h-6 bg-gray-300"></div>
+                    <a href="quote.html" class="bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl">Get Quote</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white z-50 lg:hidden">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-12">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-black">Sasalethu</h2>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    <button id="close-menu-btn" class="text-black hover:text-gray-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="flex-1 flex flex-col justify-center space-y-8">
+                    <a href="index.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Home</a>
+                    <a href="about.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">About</a>
+                    <a href="services.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Services</a>
+                    <a href="plans.html" class="text-3xl font-light text-black hover:text-gray-600 transition-colors mobile-nav-link">Plans</a>
+                    <a href="contact.html" class="text-3xl font-bold text-black mobile-nav-link">Contact</a>
+                </nav>
+                
+                <div class="mt-auto">
+                    <a href="quote.html" class="block bg-black text-white px-8 py-4 rounded-full text-xl font-medium hover:bg-gray-800 transition-colors text-center mobile-nav-link">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="slide-up text-center">
+                <!-- Breadcrumb -->
+                <div class="mb-8">
+                    <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200">
+                        <a href="index.html" class="text-sm text-gray-600 hover:text-black transition-colors">Home</a>
+                        <i class="fas fa-chevron-right text-xs text-gray-400"></i>
+                        <span class="text-sm text-black font-medium">Contact Us</span>
+                    </div>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="text-5xl lg:text-7xl font-light text-gradient mb-6 leading-tight">
+                    Contact Us
+                </h1>
+                
+                <div class="divider-line w-24 h-4 mx-auto mb-8"></div>
+                
+                <p class="text-xl lg:text-2xl text-gray-600 font-light leading-relaxed max-w-4xl mx-auto mb-12">
+                    We're here to support you 24/7. Reach out to us anytime for compassionate guidance and professional funeral services.
+                </p>
+                
+                <!-- Quick Contact -->
+                <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                    <a href="tel:0796412723" class="contact-card p-6 rounded-2xl text-center group">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3 class="font-bold text-black mb-2">Call Us Now</h3>
+                        <p class="text-2xl font-bold text-black group-hover:text-gray-700 transition-colors">0796412723</p>
+                        <p class="text-gray-600 text-sm mt-2">Available 24/7</p>
+                    </a>
+                    
+                    <a href="mailto:hlatshwayonkanyiso8@gmail.com" class="contact-card p-6 rounded-2xl text-center group">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="font-bold text-black mb-2">Email Us</h3>
+                        <p class="text-sm font-medium text-black group-hover:text-gray-700 transition-colors break-all">hlatshwayonkanyiso8@gmail.com</p>
+                        <p class="text-gray-600 text-sm mt-2">We'll respond within 2 hours</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Get In Touch</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Multiple Ways to Reach Us
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <!-- Contact Cards -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Phone Support -->
+                <div class="contact-card p-8 rounded-2xl text-center">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Phone Support</h3>
+                    <div class="space-y-3 mb-6">
+                        <div>
+                            <p class="font-bold text-black text-lg">0796412723</p>
+                            <p class="text-gray-600 text-sm">24/7 Emergency Line</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Our compassionate team is available around the clock to provide immediate assistance and guidance during your time of need.
+                    </p>
+                    <a href="tel:0796412723" class="bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 inline-block">
+                        Call Now
+                    </a>
+                </div>
+                
+                <!-- Email Support -->
+                <div class="contact-card p-8 rounded-2xl text-center">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Email Support</h3>
+                    <div class="space-y-3 mb-6">
+                        <div>
+                            <p class="font-medium text-black break-all">hlatshwayonkanyiso8@gmail.com</p>
+                            <p class="text-gray-600 text-sm">Response within 2 hours</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Send us detailed inquiries, requests for quotes, or any questions you may have. We respond promptly to all emails.
+                    </p>
+                    <a href="mailto:hlatshwayonkanyiso8@gmail.com" class="bg-gray-100 text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition-all duration-300 inline-block">
+                        Send Email
+                    </a>
+                </div>
+                
+                <!-- Visit Our Office -->
+                <div class="contact-card p-8 rounded-2xl text-center">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-black mb-4">Visit Our Office</h3>
+                    <div class="space-y-3 mb-6">
+                        <div>
+                            <p class="font-medium text-black">646 Section E, Nondweni</p>
+                            <p class="font-medium text-black">Nqutu 3135</p>
+                            <p class="text-gray-600 text-sm">KwaZulu-Natal</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Visit us for in-person consultations, plan discussions, or to view our facilities and service offerings.
+                    </p>
+                    <button class="bg-gray-100 text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition-all duration-300">
+                        Get Directions
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Office Hours -->
+            <div class="office-hours p-8 rounded-2xl max-w-2xl mx-auto text-center">
+                <h3 class="text-2xl font-bold text-black mb-6">Office Hours</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-black mb-3">Regular Hours</h4>
+                        <div class="space-y-2 text-gray-600">
+                            <div class="flex justify-between">
+                                <span>Monday - Friday:</span>
+                                <span class="font-medium">8:00 AM - 5:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Saturday:</span>
+                                <span class="font-medium">9:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sunday:</span>
+                                <span class="font-medium">By Appointment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-black mb-3">Emergency Support</h4>
+                        <div class="space-y-2 text-gray-600">
+                            <div class="flex justify-between">
+                                <span>24/7 Hotline:</span>
+                                <span class="font-bold text-red-600">0796412723</span>
+                            </div>
+                            <div class="text-sm text-gray-500 mt-3">
+                                Emergency services available around the clock for immediate assistance
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Send Us a Message</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Contact Form
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 font-light max-w-3xl mx-auto leading-relaxed">
+                    Fill out the form below and we'll get back to you as soon as possible. All information is kept strictly confidential.
+                </p>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="bg-white p-8 lg:p-12 rounded-2xl border border-gray-200 shadow-lg">
+                <!-- Success/Error Messages -->
+                <div id="success-message" class="success-message">
+                    <i class="fas fa-check-circle text-xl"></i>
+                    <span>Thank you for your message. We'll contact you within 2 hours.</span>
+                </div>
+                
+                <div id="error-message" class="error-message">
+                    <i class="fas fa-exclamation-circle text-xl"></i>
+                    <span>Please fill in all required fields correctly.</span>
+                </div>
+                
+                <form id="contact-form" class="space-y-6">
+                    <!-- Personal Information -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                            <input type="text" id="first-name" name="firstName" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                            <input type="text" id="last-name" name="lastName" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="Enter your last name">
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required class="form-input w-full px-4 py-3 rounded-lg" placeholder="0XX XXX XXXX">
+                        </div>
+                    </div>
+                    
+                    <!-- Subject -->
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                        <select id="subject" name="subject" required class="form-input w-full px-4 py-3 rounded-lg">
+                            <option value="">Select a subject</option>
+                            <option value="general-inquiry">General Inquiry</option>
+                            <option value="funeral-planning">Funeral Planning</option>
+                            <option value="funeral-plans">Funeral Plans</option>
+                            <option value="pre-planning">Pre-Planning Services</option>
+                            <option value="emergency">Emergency Services</option>
+                            <option value="quote-request">Quote Request</option>
+                            <option value="complaint">Complaint or Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Urgency Level -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Urgency Level *</label>
+                        <div class="grid grid-cols-3 gap-4">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <input type="radio" name="urgency" value="low" required class="text-black focus:ring-black">
+                                <span class="text-sm font-medium">Low</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <input type="radio" name="urgency" value="medium" required class="text-black focus:ring-black">
+                                <span class="text-sm font-medium">Medium</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <input type="radio" name="urgency" value="high" required class="text-black focus:ring-black">
+                                <span class="text-sm font-medium">High</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Message -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                        <textarea id="message" name="message" rows="6" required class="form-input w-full px-4 py-3 rounded-lg resize-none" placeholder="Please provide details about your inquiry or how we can assist you..."></textarea>
+                    </div>
+                    
+                    <!-- Preferred Contact Method -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Preferred Contact Method</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <input type="checkbox" name="contactMethod" value="phone" class="text-black focus:ring-black">
+                                <span class="text-sm font-medium">Phone Call</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <input type="checkbox" name="contactMethod" value="email" class="text-black focus:ring-black">
+                                <span class="text-sm font-medium">Email</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Privacy Notice -->
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" id="privacy" name="privacy" required class="mt-1 text-black focus:ring-black">
+                            <label for="privacy" class="text-sm text-gray-600 leading-relaxed">
+                                I agree to the processing of my personal data for the purpose of responding to my inquiry. All information will be kept strictly confidential and used only for funeral service purposes. *
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="text-center pt-6">
+                        <button type="submit" id="submit-btn" class="bg-black text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center mx-auto">
+                            <span id="submit-text">Send Message</span>
+                            <div id="submit-spinner" class="loading-spinner ml-3 hidden"></div>
+                        </button>
+                        <p class="text-sm text-gray-500 mt-4">We typically respond within 2 hours during business hours</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Find Us</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Our Location
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Location Details -->
+                <div class="space-y-8">
+                    <div class="contact-card p-8 rounded-2xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-black/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-map-marker-alt text-black"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-black mb-3">Physical Address</h3>
+                                <div class="text-gray-600 leading-relaxed">
+                                    <p class="font-medium text-black">646 Section E, Nondweni</p>
+                                    <p class="font-medium text-black">Nqutu 3135</p>
+                                    <p>KwaZulu-Natal, South Africa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card p-8 rounded-2xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-black/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-car text-black"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-black mb-3">Getting Here</h3>
+                                <div class="text-gray-600 leading-relaxed space-y-2">
+                                    <p>• Located in the heart of Nondweni community</p>
+                                    <p>• Accessible by main roads from Nqutu town</p>
+                                    <p>• Parking available on-site</p>
+                                    <p>• Public transport accessible</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card p-8 rounded-2xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-black/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fas fa-info-circle text-black"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-black mb-3">Visit Information</h3>
+                                <div class="text-gray-600 leading-relaxed space-y-2">
+                                    <p>• Appointments recommended but not required</p>
+                                    <p>• Wheelchair accessible facilities</p>
+                                    <p>• Private consultation rooms available</p>
+                                    <p>• Refreshments provided during visits</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map Placeholder -->
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt text-6xl mb-4 opacity-50"></i>
+                        <h3 class="text-xl font-bold mb-2">Interactive Map</h3>
+                        <p class="text-center max-w-sm opacity-75 mb-6">
+                            646 Section E, Nondweni<br>
+                            Nqutu 3135, KwaZulu-Natal
+                        </p>
+                        <button class="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium hover:bg-white/30 transition-all duration-300 border border-white/30">
+                            Open in Maps
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Additional Contact -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <!-- Section Header -->
+            <div class="mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Stay Connected</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Follow Us
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 font-light leading-relaxed">
+                    Stay updated with our services and connect with us on social media for community support and resources.
+                </p>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="flex justify-center flex-wrap gap-4 mb-16">
+                <a href="#" class="social-link facebook" title="Follow us on Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link instagram" title="Follow us on Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link twitter" title="Follow us on Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link linkedin" title="Connect on LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://wa.me/27796412723" target="_blank" rel="noopener noreferrer" class="social-link whatsapp" title="Chat on WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="mailto:hlatshwayonkanyiso8@gmail.com" class="social-link email" title="Send us an email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            
+            <!-- Additional Contact Info -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="contact-card p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-black mb-4">WhatsApp Support</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Get instant support and quick responses through WhatsApp. Perfect for urgent inquiries and immediate assistance.
+                    </p>
+                    <a href="https://wa.me/27796412723" target="_blank" rel="noopener noreferrer" class="bg-green-600 text-white px-6 py-3 rounded-full font-medium hover:bg-green-700 transition-all duration-300 inline-flex items-center">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+                
+                <div class="contact-card p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-black mb-4">Business Registration</h3>
+                    <div class="text-gray-600 space-y-2 mb-6">
+                        <p><strong>Registration:</strong> B2009183826</p>
+                        <p><strong>Enterprise:</strong> 9281747171</p>
+                        <p class="text-sm">Fully licensed and registered funeral service provider</p>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        Licensed & Insured
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-6">
+                    <span class="text-sm font-semibold text-gray-500 uppercase tracking-wider">What Families Say</span>
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-light text-gradient mb-8 leading-tight">
+                    Client Testimonials
+                </h2>
+                <div class="divider-line w-20 h-4 mx-auto mb-6"></div>
+            </div>
+            
+            <!-- Testimonials Grid -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-2xl">
+                    <div class="quote-icon mb-4">"</div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "Sasalethu provided exceptional service during our most difficult time. Their compassion and professionalism made everything easier for our family."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gray-500"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-black">Nomsa M.</p>
+                            <p class="text-sm text-gray-500">Nqutu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl">
+                    <div class="quote-icon mb-4">"</div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "The funeral plan gave us peace of mind. When we needed their services, everything was handled professionally and with great care."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gray-500"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-black">Thabo K.</p>
+                            <p class="text-sm text-gray-500">Nondweni</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl">
+                    <div class="quote-icon mb-4">"</div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "Their 24/7 support was invaluable. They were there for us immediately and guided us through every step with kindness and understanding."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gray-500"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-black">Zanele N.</p>
+                            <p class="text-sm text-gray-500">Babanango</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-black">Sasalethu</h3>
+                            <p class="text-xs text-gray-500">Funeral Services</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6 max-w-md">
+                        Honoring every life with dignity and providing unwavering support to families during their most difficult times.
+                    </p>
+                    
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>Registration: B2009183826</p>
+                        <p>Enterprise: 9281747171</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-600 hover:text-black transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-gray-600 hover:text-black transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-600 hover:text-black transition-colors">Services</a></li>
+                        <li><a href="plans.html" class="text-gray-600 hover:text-black transition-colors">Funeral Plans</a></li>
+                        <li><a href="contact.html" class="text-black font-medium">Contact</a></li>
+                         <li><a href="quote.html" class="text-black font-medium">Quotes</a></li>
+                          <li><a href="terms.html" class="text-black font-medium">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-black mb-6">Contact</h4>
+                    <div class="space-y-3 text-gray-600">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-black mt-1 w-4"></i>
+                            <span>0796412723</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-black mt-1 w-4"></i>
+                            <span class="break-all">hlatshwayonkanyiso8@gmail.com</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-black mt-1 w-4"></i>
+                            <span>646 Section E, Nondweni, Nqutu 3135</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider-line w-full h-4 mb-8"></div>
+            
+            <div class="text-center">
+                <p class="text-gray-500">&copy; 2025 Sasalethu Funeral Services. All rights reserved||Powered By Coderise Collective</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        menuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu when clicking on nav links
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-white');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-white');
+                navbar.classList.add('bg-white/95');
+            }
+        });
+
+        // Contact form functionality
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitSpinner = document.getElementById('submit-spinner');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.textContent = 'Sending...';
+            submitSpinner.classList.remove('hidden');
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitText.textContent = 'Send Message';
+                submitSpinner.classList.add('hidden');
+                
+                // Validate form
+                const formData = new FormData(contactForm);
+                const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'subject', 'urgency', 'message', 'privacy'];
+                let isValid = true;
+                
+                for (let field of requiredFields) {
+                    if (field === 'urgency') {
+                        if (!formData.get('urgency')) {
+                            isValid = false;
+                            break;
+                        }
+                    } else if (field === 'privacy') {
+                        if (!formData.get('privacy')) {
+                            isValid = false;
+                            break;
+                        }
+                    } else if (!formData.get(field) || formData.get(field).trim() === '') {
+                        isValid = false;
+                        break;
+                    }
+                }
+                
+                if (isValid) {
+                    // Show success message
+                    successMessage.style.display = 'flex';
+                    contactForm.reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    // Show error message
+                    errorMessage.style.display = 'flex';
+                    
+                    // Scroll to error message
+                    errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 2000);
+        });
+
+        // Form validation on input
+        const formInputs = document.querySelectorAll('.form-input');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.classList.add('border-red-500');
+                    this.classList.remove('border-gray-200');
+                } else {
+                    this.classList.remove('border-red-500');
+                    this.classList.add('border-gray-200');
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.classList.contains('border-red-500') && this.value.trim()) {
+                    this.classList.remove('border-red-500');
+                    this.classList.add('border-gray-200');
+                }
+            });
+        });
+
+        // Phone number formatting
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    value = value;
+                } else if (value.length <= 6) {
+                    value = value.slice(0, 3) + ' ' + value.slice(3);
+                } else {
+                    value = value.slice(0, 3) + ' ' + value.slice(3, 6) + ' ' + value.slice(6, 10);
+                }
+            }
+            e.target.value = value;
+        });
+
+        // Auto-hide messages after 10 seconds
+        function autoHideMessage(element) {
+            setTimeout(() => {
+                if (element.style.display === 'flex') {
+                    element.style.display = 'none';
+                }
+            }, 10000);
+        }
+
+        // Watch for message display changes
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+                    if (mutation.target.style.display === 'flex') {
+                        autoHideMessage(mutation.target);
+                    }
+                }
+            });
+        });
+
+        observer.observe(successMessage, { attributes: true });
+        observer.observe(errorMessage, { attributes: true });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990f53e345c873b4',t:'MTc2MDg2Njk3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
